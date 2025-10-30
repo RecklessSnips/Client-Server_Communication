@@ -1,0 +1,26 @@
+Release Notes
+
+Assumptions for Client:
+
+1. When entering the IP address and port number, please use the standard format such as:
+    192.168.1.2 8080.
+    The program does not validate the format, it will simply close the connection if it cannot be established.
+
+2. For command types 1, 2, and 4, the fourth parameter (if provided) will be ignored.
+
+Assumptions for Server:
+
+1. Please place the MyServer.java inside a separate folder when running it, as it will make it easier
+    to locate the generated log files from the server.
+
+2. A variable named messages is used internally to store both the ciphered and decrypted messages in memory.
+   It does not serve any other purpose.
+
+3. All ciphers are stored in uppercase, but you may enter them in lowercase as the server
+    will convert them automatically.
+
+4. Log files are kept for the entire lifetime of the server.
+   If the server is restarted, previous logs will be overwritten.
+
+5. Only 1 student is allowed in a connection, if you enter a different student # within a
+    single connection, Server will reject that command.

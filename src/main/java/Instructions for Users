@@ -1,0 +1,48 @@
+Instructions for Users
+
+1. Set up
+    Place MyClient.java on one computer and MyServer.java on another (preferably in its own folder).
+    This separation helps you easily locate the generated log files from the server.
+2. Run
+    You can run both programs using the following commands:
+
+    java MyServer.java [port]
+    java MyClient.java [IP address] [port]
+
+    Note: This direct execution method works only if your Java version is 11 or higher.
+    If your Java version is 8 or lower, you must first compile the programs first:
+
+    javac MyServer.java
+    javac MyClient.java
+
+3. Commands
+    After entering the correct IP address & port number for the Client, and the same port number for the Server,
+    the connection is established.
+    After that, you can start typing commands.
+    Case sensitivity does not matter since all input is processed on the server side.
+    However, I recommended to use uppercase for clarity, as the log file records the original input.
+
+    For the TYPE0 command (password), the 4th parameter cannot be less than 1, but can be greater than 25. As the decryption
+        method uses the modulo operator to deal with it.
+    For the TYPE3 command (cipher), the 4th parameter can be separated by any number of spaces, for example:
+        CSI4118 TYPE3 300229429 HJNK
+        CSI4118 TYPE3 300229429 TYSV NsbH
+        CSI4118 TYPE3 300229429 swb IjwhBJK Asbah
+        are all valid inputs, anything after the student number will be considered as a single message.
+
+        Input is case-insensitive as the server converts it all to uppercase before processing.
+
+4. Log files
+    You will find the log files
+
+    operations.txt: The logs for each request, along with corresponding IP addresses, commands, and student numbers.
+    archive.txt: The logs for each TYPE 3 command request, will record the IP addresses, student numbers,
+                    and the Cipher with the decrypted message.
+
+    in the same folder with the MyServer.java after the first time you successfully
+    run and stop the server.
+    After that, everytime you restart the server, the logs will be overwritten.
+
+5. Overall
+    I made the server robust enough to handle any type of input. The server will reject and notify
+     the client for every invalid input.
